@@ -1,0 +1,98 @@
+@import 'tailwindcss';
+
+/* Paleta nocturna. Contraste comprobado sobre noche-950 (texto ≥ 4.5:1). */
+@theme {
+  --color-noche-950: #070b1a;
+  --color-noche-900: #0c1330;
+  --color-noche-800: #131c42;
+  --color-noche-700: #1d2a5c;
+  --color-noche-600: #2c3d7a;
+  --color-luna: #eef1ff;      /* texto principal */
+  --color-niebla: #b3bddf;    /* texto secundario */
+  --color-aurora: #9dbcff;    /* acento */
+  --color-calma: #9fe7d6;     /* logros */
+  --color-vela: #ffd8a8;      /* luz cálida */
+  --color-brasa: #ff9f7a;     /* fuego al quemar */
+
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-nunito), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-noche-950 text-luna font-sans antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgb(44 61 122 / 0.55), transparent 70%),
+      radial-gradient(ellipse 60% 40% at 100% 100%, rgb(29 42 92 / 0.5), transparent 70%);
+    background-attachment: fixed;
+    min-height: 100dvh;
+  }
+  h1, h2, h3 {
+    @apply font-display text-luna;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-vela);
+    outline-offset: 3px;
+    border-radius: 0.5rem;
+  }
+  ::selection {
+    background: var(--color-noche-600);
+  }
+}
+
+@layer components {
+  .tarjeta {
+    @apply rounded-3xl border border-white/10 bg-noche-900/70 p-5 shadow-[0_8px_40px_-12px_rgb(0_0_0/0.6)] backdrop-blur;
+  }
+  .boton {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-aurora px-6 py-3 font-semibold text-noche-950 transition hover:bg-luna disabled:opacity-60;
+  }
+  .boton-suave {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3 font-semibold text-luna transition hover:bg-white/10 disabled:opacity-60;
+  }
+  .campo {
+    @apply w-full rounded-2xl border border-white/15 bg-noche-950/60 px-4 py-3 text-luna placeholder:text-niebla/70 focus:border-aurora focus:outline-none;
+  }
+  .etiqueta {
+    @apply mb-2 block font-semibold text-luna;
+  }
+  .ayuda-texto {
+    @apply text-sm text-niebla;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Respiración guiada (SOS): 4 s inhalar · 2 s sostener · 6 s exhalar */
+@keyframes respirar {
+  0% { transform: scale(0.6); }
+  33% { transform: scale(1); }
+  50% { transform: scale(1); }
+  100% { transform: scale(0.6); }
+}
+
+/* Quemar carta */
+@keyframes arder {
+  0% { opacity: 1; filter: none; transform: translateY(0); }
+  40% { filter: sepia(1) saturate(4) hue-rotate(-20deg) brightness(1.1); }
+  100% { opacity: 0; filter: sepia(1) saturate(6) brightness(0.3) blur(6px); transform: translateY(-40px) scale(0.92); }
+}
+@keyframes ceniza {
+  0% { opacity: 0; transform: translateY(0); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-120px) translateX(var(--deriva, 0px)); }
+}

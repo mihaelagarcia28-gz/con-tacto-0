@@ -1,0 +1,13 @@
+<div style="background:#070b1a;padding:32px 16px;font-family:Helvetica,Arial,sans-serif;color:#eef1ff">
+  <div style="max-width:480px;margin:0 auto;background:#0c1330;border-radius:24px;padding:32px">
+    <h1 style="font-family:Georgia,serif;font-weight:normal;font-size:24px;margin:0 0 16px">Con tacto 0</h1>
+    <p style="font-size:16px;line-height:1.6;color:#b3bddf">Pulsa el botón para entrar en tu espacio:</p>
+    <p style="text-align:center;margin:28px 0">
+      <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email"
+         style="background:#9dbcff;color:#070b1a;text-decoration:none;font-weight:bold;padding:14px 28px;border-radius:999px;display:inline-block">Entrar</a>
+    </p>
+    <p style="font-size:16px;line-height:1.6;color:#b3bddf">O escribe este código en la app:</p>
+    <p style="font-size:32px;letter-spacing:8px;text-align:center;font-weight:bold;margin:8px 0 24px">{{ .Token }}</p>
+    <p style="font-size:13px;line-height:1.5;color:#b3bddf">Si no has pedido este correo, ignóralo. Nadie podrá entrar sin él.</p>
+  </div>
+</div>
