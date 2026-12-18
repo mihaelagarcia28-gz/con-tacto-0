@@ -17,5 +17,5 @@ export async function GET(request: NextRequest) {
     ok = !(await supabase.auth.exchangeCodeForSession(code)).error
   }
 
-  return NextResponse.redirect(new URL(ok ? '/hoy' : '/entrar?error=enlace', origin))
+  return NextResponse.redirect(new URL(ok ? '/mapa' : '/entrar?error=enlace', origin))
 }

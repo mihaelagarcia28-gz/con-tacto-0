@@ -7,7 +7,7 @@ export default async function Inicio({ searchParams }: { searchParams: Promise<{
   const { cuenta } = await searchParams
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
-  if (user) redirect('/hoy')
+  if (user) redirect('/mapa')
 
   return (
     <main id="contenido" className="mx-auto flex min-h-dvh max-w-xl flex-col px-6 py-8">
@@ -27,9 +27,9 @@ export default async function Inicio({ searchParams }: { searchParams: Promise<{
 
         <ul className="mt-10 space-y-4">
           {[
-            ['Un contador amable', 'Cuenta tus días y, si hay una recaída, guarda tu racha como lo que es: un logro.'],
+            ['Un camino que se ilumina', 'Una estrella al día durante 21 días y un jardín que crece contigo. Sin castigos: lo que avanzas no se pierde.'],
             ['SOS de 10 minutos', 'Para el momento exacto en que quieres escribirle.'],
-            ['Diario y cartas', 'Para ver cómo cambian tus ganas y decir lo que necesitas decir, sin enviarlo.'],
+            ['Una balanza honesta', 'Para ver la relación completa, no solo lo que hoy te duele.'],
           ].map(([t, d]) => (
             <li key={t} className="tarjeta">
               <h2 className="text-lg">{t}</h2>

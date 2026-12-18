@@ -3,17 +3,23 @@
 Aplicación web en español para mujeres que están sosteniendo el contacto cero después de una ruptura.
 Anónima (correo + alias), basada en psicología con evidencia, pensada primero para móvil.
 
-**Estado:** fase 1 terminada (cuenta, contador con recaídas, SOS, diario y carta privada).
-Próximas fases: ruta de 21 días y claves → cartas que viajan y moderación → guía de puesta en marcha.
+**Estado:** fase 2 terminada. La app es un mapa con un camino de 21 días, lugares que se desbloquean,
+un jardín que crece (respirar, SOS, ruta, misiones), balanza con contrapesos de objetividad, análisis de WhatsApp
+solo en el móvil, calendario de colores (modo ruptura o pareja), planes «si… entonces…» y consecuencias reales.
+Próximas fases: cartas que viajan y moderación → guía de puesta en marcha.
+
+**Principio de diseño: sin castigos.** Nada se pierde con una recaída: los «días elegidos» solo suben,
+lo desbloqueado sigue abierto y una respiración a medias deja un brote. La conducta cambia por lo que ves
+(tus propios datos), por lo que preparas antes (misiones y planes) y por lo que celebras (el esfuerzo).
 
 ## Qué hay dentro
 
 | Carpeta | Qué contiene |
 |---|---|
-| `app/` | Las pantallas. `(app)/` son las privadas (hoy, sos, diario, cartas, ajustes); el resto son públicas. |
+| `app/` | Las pantallas. `(app)/` son las privadas (mapa, ruta, respirar, sos, balanza, cartas, tú, diario, recaída); el resto son públicas. |
 | `components/` | Piezas visuales reutilizables (anillo, recursos de ayuda, navegación…). |
-| `lib/contenido/` | Textos: hitos, emociones, teléfonos de ayuda, países y ciudades. **Aquí se cambian los mensajes sin tocar código.** |
-| `lib/dominio/` | Reglas puras y testeadas (cálculo de días, validación de formularios). |
+| `lib/contenido/` | Textos: hitos, los 21 ejercicios de la ruta, misiones, emociones, teléfonos de ayuda, países. **Aquí se cambian los mensajes sin tocar código.** |
+| `lib/dominio/` | Reglas puras y testeadas: días y días elegidos, desbloqueos, ruta, balanza y contrapesos, detector de juicios, análisis de WhatsApp, consecuencias. |
 | `lib/supabase/` | Conexión con Supabase y tipos de la base de datos. |
 | `supabase/migrations/` | La base de datos: tablas, reglas de seguridad (RLS) y funciones. |
 | `supabase/templates/` | El correo de acceso (enlace + código), en español. |
@@ -29,6 +35,8 @@ Próximas fases: ruta de 21 días y claves → cartas que viajan y moderación �
 - «Borrar mi cuenta» elimina el usuario y, en cascada, todo su contenido.
 - Consentimiento explícito para datos sensibles (art. 9 RGPD) y declaración de mayoría de edad al registrarse.
 - Sin rastreadores de terceros. Las fechas se muestran en la zona horaria de la usuaria.
+- **WhatsApp:** la conversación exportada se analiza solo en el navegador. No se envía ni se guarda (contiene datos de una tercera persona); solo se muestran números y se olvidan al salir. El recorrido automático comprueba que no sale ninguna petición.
+- La ruta de 21 días respeta el orden y un día nuevo por fecha también en la base de datos, no solo en pantalla.
 
 ## Para desarrollar (resumen técnico)
 

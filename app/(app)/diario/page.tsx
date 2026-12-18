@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { requireUser } from '@/lib/supabase/server'
 import { borrarEntrada } from './actions'
 import { FormularioDiario } from './formulario'
@@ -24,6 +25,7 @@ export default async function Diario() {
 
   return (
     <div className="space-y-6">
+      <Link href="/tu" className="text-niebla underline underline-offset-4 hover:text-luna">← Tú</Link>
       <h1 className="text-3xl">Diario</h1>
 
       <section className="tarjeta" aria-labelledby="nueva-entrada">

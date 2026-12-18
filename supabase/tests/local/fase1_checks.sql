@@ -1,6 +1,8 @@
 -- Comprobaciones de la fase 1 (RLS, recaídas, rol protegido, borrado de cuenta).
 -- Se ejecuta con scripts/check-sql.sh sobre un Postgres local con el shim de Supabase.
 \set ON_ERROR_STOP 1
+\pset tuples_only on
+\o /dev/null
 begin;
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-00000000000a', 'a@test'),
@@ -75,5 +77,6 @@ do $$ begin
   assert (select count(*) from auth.users) = 1, 'FALLO: no se borró el usuario';
 end $$;
 
+\o
 \echo 'fase1_checks: TODO OK'
 rollback;

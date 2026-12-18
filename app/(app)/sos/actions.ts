@@ -7,5 +7,7 @@ export async function guardarSos(datos: { emotion: string | null; alternative_ac
   const v = esquemaSos.safeParse(datos)
   if (!v.success) return { ok: false }
   const { error } = await supabase.from('sos_sessions').insert(v.data)
+  // Pasar por el SOS planta una flor, también si después siguen las ganas: se premia parar a pensar.
+  await supabase.from('garden_flowers').insert({ kind: 'sos', stage: 'flor' })
   return { ok: !error }
 }

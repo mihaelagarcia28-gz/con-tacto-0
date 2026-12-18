@@ -37,5 +37,5 @@ export async function crearPerfil(_: EstadoBienvenida, form: FormData): Promise<
   const { error: errorRacha } = await supabase.rpc('start_streak', { p_started_at: inicio.data })
   if (errorRacha) return { error: 'Tu perfil está listo, pero no pudimos iniciar el contador. Inténtalo de nuevo.' }
 
-  redirect('/hoy')
+  redirect('/mapa')
 }

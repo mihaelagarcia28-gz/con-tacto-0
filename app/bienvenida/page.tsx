@@ -11,7 +11,7 @@ export default async function Bienvenida() {
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) redirect('/entrar')
   const { data: perfil } = await supabase.from('profiles').select('id').eq('id', user.id).maybeSingle()
-  if (perfil) redirect('/hoy')
+  if (perfil) redirect('/mapa')
 
   return (
     <main id="contenido" className="mx-auto max-w-md px-6 py-8 pb-16">

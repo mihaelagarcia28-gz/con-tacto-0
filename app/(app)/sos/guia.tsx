@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { useEffect, useRef, useState, useTransition } from 'react'
 import { EMOCIONES } from '@/lib/contenido/emociones'
 import { RecursosAyuda } from '@/components/recursos-ayuda'
-import { agregarRazon } from '../ajustes/actions'
+import { agregarRazon } from '../tu/ajustes/actions'
 import { Respiracion } from './respiracion'
 import { Temporizador } from './temporizador'
 import { guardarSos } from './actions'
@@ -22,7 +22,15 @@ const PASOS = ['Parar', 'Respirar', 'Nombrar', 'Recordar', 'Esperar', 'Hacer otr
 
 type Respuesta = 'si' | 'no' | 'no_se'
 
-export function GuiaSos({ razones: iniciales }: { razones: { id: string; body: string }[] }) {
+export function GuiaSos({
+  razones: iniciales,
+  planes,
+  nota,
+}: {
+  razones: { id: string; body: string }[]
+  planes: { id: string; situation: string; plan: string }[]
+  nota: string | null
+}) {
   const [paso, setPaso] = useState(0)
   const [emocion, setEmocion] = useState<string | null>(null)
   const [alternativa, setAlternativa] = useState<string | null>(null)
@@ -78,6 +86,18 @@ export function GuiaSos({ razones: iniciales }: { razones: { id: string; body: s
               Si tienes su conversación abierta, ciérrala. Deja el móvil boca abajo un momento o aléjalo de tu mano.
             </p>
             <p className="text-niebla">Vamos a pasar los próximos 10 minutos juntas.</p>
+            {planes.length > 0 && (
+              <div className="rounded-2xl border border-aurora/40 bg-aurora/10 p-4">
+                <p className="text-sm font-semibold text-aurora">Tu plan para momentos así</p>
+                <ul className="mt-2 space-y-2">
+                  {planes.map((p) => (
+                    <li key={p.id}>
+                      <span className="text-niebla">{p.situation}</span> → <strong>{p.plan}</strong>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
             <button type="button" onClick={siguiente} className="boton w-full">Vale, estoy aquí</button>
           </div>
         )}
@@ -85,8 +105,8 @@ export function GuiaSos({ razones: iniciales }: { razones: { id: string; body: s
         {paso === 1 && (
           <div>
             <h1 ref={titulo} tabIndex={-1} className="text-3xl">Respira conmigo.</h1>
-            <p className="mt-2 text-niebla">Sigue el círculo: crece cuando inhalas, se queda quieto y se hace pequeño cuando sueltas el aire.</p>
-            <Respiracion onTerminar={siguiente} />
+            <p className="mt-2 text-niebla">Sigue el ritmo. Con cada respiración, tu flor se abre un poco más.</p>
+            <Respiracion tipo="sos" onTerminar={siguiente} />
           </div>
         )}
 
@@ -135,6 +155,12 @@ export function GuiaSos({ razones: iniciales }: { razones: { id: string; body: s
               </>
             ) : (
               <p className="text-niebla">Aún no has guardado tus razones. Escribe una ahora: la próxima vez estará aquí esperándote.</p>
+            )}
+            {nota && (
+              <div className="rounded-2xl bg-aurora/10 p-4">
+                <p className="text-sm font-semibold text-aurora">Tu yo en calma te escribió:</p>
+                <p className="mt-1 whitespace-pre-wrap font-display text-lg">{nota}</p>
+              </div>
             )}
             <div>
               <label htmlFor="razon" className="etiqueta">{razones.length ? 'Añadir otra razón' : 'Una razón'}</label>
@@ -204,6 +230,7 @@ export function GuiaSos({ razones: iniciales }: { razones: { id: string; body: s
             {respuesta === 'no' && (
               <>
                 <h1 ref={titulo} tabIndex={-1} className="text-3xl">Bien hecho.</h1>
+                <p className="text-calma">Has plantado una flor en tu jardín.</p>
                 <p className="text-lg">La ola ha pasado y tú sigues aquí. Recuerda este momento la próxima vez: ya sabes que puedes.</p>
                 {alternativa && <p className="text-niebla">Ahora, si puedes: {alternativa.toLowerCase()}.</p>}
               </>
@@ -211,6 +238,7 @@ export function GuiaSos({ razones: iniciales }: { razones: { id: string; body: s
             {respuesta === 'no_se' && (
               <>
                 <h1 ref={titulo} tabIndex={-1} className="text-3xl">No saberlo también está bien.</h1>
+                <p className="text-calma">Has plantado una flor en tu jardín: parar a pensar ya es un logro.</p>
                 <p className="text-lg">Las ganas a veces bajan despacio. Puedes repetir la respiración o escribir lo que le dirías en una carta que nunca se envía.</p>
               </>
             )}
@@ -221,7 +249,8 @@ export function GuiaSos({ razones: iniciales }: { razones: { id: string; body: s
                   Sigue siendo tu decisión, y nadie aquí te va a juzgar. Antes de hacerlo, prueba una de estas cosas: escríbelo
                   primero en una carta que no se envía, o habla con alguien de confianza.
                 </p>
-                <p className="text-niebla">Y si al final le escribes, vuelve. Tu contador no se borra: tu racha queda guardada como logro.</p>
+                <p className="text-calma">Aun así, has plantado una flor: has parado a pensar, y eso es lo que queremos que crezca.</p>
+                <p className="text-niebla">Y si al final le escribes, vuelve. Tus días elegidos no se borran.</p>
               </>
             )}
             <div className="grid gap-2">
@@ -233,7 +262,7 @@ export function GuiaSos({ razones: iniciales }: { razones: { id: string; body: s
               >
                 Volver a empezar el SOS
               </button>
-              <Link href="/hoy" className="boton-suave">Ir a mi contador</Link>
+              <Link href="/mapa#jardin" className="boton-suave">Ver mi jardín</Link>
             </div>
           </div>
         )}

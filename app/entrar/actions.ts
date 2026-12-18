@@ -32,5 +32,5 @@ export async function verificarCodigo(_: EstadoEntrar, form: FormData): Promise<
   const supabase = await createClient()
   const { error } = await supabase.auth.verifyOtp({ email: email.data, token: token.data, type: 'email' })
   if (error) return { paso: 'codigo', email: email.data, error: 'Ese código no es válido o ha caducado. Pide uno nuevo.' }
-  redirect('/hoy')
+  redirect('/mapa')
 }

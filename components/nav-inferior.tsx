@@ -3,11 +3,11 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
 const ENLACES = [
-  { href: '/hoy', texto: 'Hoy', icono: 'M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z' },
-  { href: '/diario', texto: 'Diario', icono: 'M6 4h11a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2V4Zm0 14a2 2 0 0 1 2-2h11M10 8h6M10 11h4' },
+  { href: '/mapa', texto: 'Mapa', icono: 'M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Zm0 0v14m6-12v14' },
+  { href: '/balanza', texto: 'Balanza', icono: 'M12 4v16M7 20h10M4 7h16M4 7l-2.5 6h5zM20 7l-2.5 6h5z' },
   { href: '/sos', texto: 'SOS', icono: '' },
   { href: '/cartas', texto: 'Cartas', icono: 'M4 7l8 6 8-6M4 6h16v12H4z' },
-  { href: '/ajustes', texto: 'Tú', icono: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0' },
+  { href: '/tu', texto: 'Tú', icono: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0' },
 ]
 
 export function NavInferior() {

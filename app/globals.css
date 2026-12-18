@@ -43,6 +43,10 @@
     outline-offset: 3px;
     border-radius: 0.5rem;
   }
+  /* Títulos que reciben el foco al cambiar de paso: sin borde, el lector de pantalla ya los anuncia */
+  [tabindex='-1']:focus {
+    outline: none;
+  }
   ::selection {
     background: var(--color-noche-600);
   }
@@ -95,4 +99,32 @@
   0% { opacity: 0; transform: translateY(0); }
   30% { opacity: 1; }
   100% { opacity: 0; transform: translateY(-120px) translateX(var(--deriva, 0px)); }
+}
+
+/* Escala de ánimo (divergente: cálido = mal, gris neutro = regular, frío = bien) y estado de la relación.
+   El color nunca va solo: siempre hay texto o etiqueta accesible al lado. */
+:root {
+  --animo-1: #ff9f7a;
+  --animo-2: #ffc9a8;
+  --animo-3: #c3c8dc;
+  --animo-4: #a9e3d3;
+  --animo-5: #63d3b4;
+  --rel-bueno: #63d3b4;
+  --rel-regular: #ffd8a8;
+  --rel-malo: #ff9f7a;
+  --rel-sin_contacto: #8a93b8;
+}
+.peer:checked + .animo-1, .cal-animo-1 { background: var(--animo-1); }
+.peer:checked + .animo-2, .cal-animo-2 { background: var(--animo-2); }
+.peer:checked + .animo-3, .cal-animo-3 { background: var(--animo-3); }
+.peer:checked + .animo-4, .cal-animo-4 { background: var(--animo-4); }
+.peer:checked + .animo-5, .cal-animo-5 { background: var(--animo-5); }
+.peer:checked + .rel-bueno, .cal-rel-bueno { background: var(--rel-bueno); }
+.peer:checked + .rel-regular, .cal-rel-regular { background: var(--rel-regular); }
+.peer:checked + .rel-malo, .cal-rel-malo { background: var(--rel-malo); }
+.peer:checked + .rel-sin_contacto, .cal-rel-sin_contacto { background: var(--rel-sin_contacto); }
+
+@keyframes latir {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.25); }
 }
